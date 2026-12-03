@@ -1,0 +1,14 @@
+com\skillsync\model\Project.class
+com\skillsync\dao\TeamDAO.class
+com\skillsync\service\MatchingService.class
+com\skillsync\dao\TeamRequestDAO.class
+com\skillsync\model\Student.class
+com\skillsync\dao\ProfileDAO.class
+com\skillsync\service\MatchDetails.class
+com\skillsync\dao\SkillDAO.class
+com\skillsync\Main.class
+com\skillsync\dao\ProjectDAO.class
+com\skillsync\util\DBConnection.class
+com\skillsync\dao\ProjectDetailsDAO.class
+com\skillsync\dao\StudentDAO.class
+com\skillsync\Main$ProjectMatch.class

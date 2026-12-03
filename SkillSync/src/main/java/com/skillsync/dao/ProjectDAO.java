@@ -1,0 +1,8 @@
+package com.skillsync.dao;
+import com.skillsync.model.Project; import com.skillsync.util.DBConnection; import java.sql.*; import java.util.*;
+public class ProjectDAO {
+ public int create(Project x)throws SQLException{String q="INSERT INTO project(project_name,description,creator_id) VALUES(?,?,?)";try(Connection c=DBConnection.getConnection();PreparedStatement p=c.prepareStatement(q,Statement.RETURN_GENERATED_KEYS)){p.setString(1,x.getProjectName());p.setString(2,x.getDescription());p.setInt(3,x.getCreatorId());p.executeUpdate();try(ResultSet r=p.getGeneratedKeys()){r.next();return r.getInt(1);}}}
+ public void addSkill(int projectId,String name)throws SQLException{try(Connection c=DBConnection.getConnection();PreparedStatement p=c.prepareStatement("INSERT IGNORE INTO project_skill VALUES(?,(SELECT skill_id FROM skill WHERE LOWER(skill_name)=LOWER(?)))")){p.setInt(1,projectId);p.setString(2,name);p.executeUpdate();}}
+ public List<Project> all()throws SQLException{List<Project>a=new ArrayList<>();try(Connection c=DBConnection.getConnection();Statement s=c.createStatement();ResultSet r=s.executeQuery("SELECT * FROM project ORDER BY project_id DESC")){while(r.next())a.add(new Project(r.getInt(1),r.getString(2),r.getString(3),r.getInt(4)));}return a;}
+ public Set<String> skills(int projectId)throws SQLException{Set<String>s=new LinkedHashSet<>();String q="SELECT k.skill_name FROM skill k JOIN project_skill ps ON k.skill_id=ps.skill_id WHERE ps.project_id=?";try(Connection c=DBConnection.getConnection();PreparedStatement p=c.prepareStatement(q)){p.setInt(1,projectId);try(ResultSet r=p.executeQuery()){while(r.next())s.add(r.getString(1));}}return s;}
+}
